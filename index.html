@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=20261201b">
-<script src="config.js?v=20261201b"></script>
+<link rel="stylesheet" href="assets/styles.css?v=20261201c">
+<script src="config.js?v=20261201c"></script>
 <script>
   // Si la página se mudó (config.js -> sitio), quien entre por la dirección vieja de GitHub Pages pasa a la nueva.
   (function(){var S=(window.MILOCK_CONFIG||{}).sitio;if(S&&/github\.io$/.test(location.hostname)&&S.indexOf(location.hostname)<0)location.replace(S.replace(/\/$/,"")+"/"+location.search+location.hash);})();
@@ -87,6 +87,15 @@
     </div>
   </section>
 
+  <section class="gift" id="regalo" aria-label="El mejor regalo" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">Navidad MILOCK</div><h2>El mejor <em>regalo</em></h2><p>Relojes seleccionados para sorprender esta Navidad. Escríbenos y te ayudamos a elegir el ideal.</p></div>
+        <div class="look-nav"><button type="button" class="look-btn" id="gift-prev" aria-label="Relojes anteriores">‹</button><button type="button" class="look-btn" id="gift-next" aria-label="Relojes siguientes">›</button></div></div>
+      <div class="gift-track" id="gift-track"></div>
+      <div class="gift-foot"><button type="button" class="btn btn-gold" id="gift-all">Ver todos los regalos</button></div>
+    </div>
+  </section>
+
   <section id="catalogo">
     <div class="wrap">
       <div class="sec-head">
@@ -108,6 +117,7 @@
         </div>
         <button class="chip top-chip" type="button" id="top-chip" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Top</button>
         <button class="chip top-chip bf-chip" type="button" id="bf-chip" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Black Week</button>
+        <button class="chip top-chip" type="button" id="gift-chip" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Regalos</button>
         <button class="chip top-chip" type="button" id="pre-chip" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Preventa</button>
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -279,6 +289,6 @@
 <script>/* Logos de Navidad: solo con el tema navidad */
 if(document.documentElement.classList.contains("tema-navidad")){var q=function(s,f){var e=document.querySelector(s);if(e)e.src="assets/logos/"+f;};
 q(".brand .l","navidad-horizontal-rojo.png");q(".brand .d","navidad-horizontal-blanco.png");q(".hero .mark img","navidad-vertical-blanco.png");q("footer img","navidad-vertical-blanco.png");}</script>
-<script src="assets/app.js?v=20261201b"></script>
+<script src="assets/app.js?v=20261201c"></script>
 </body>
 </html>

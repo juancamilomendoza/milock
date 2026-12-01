@@ -46,6 +46,8 @@ window.MILOCK_CONFIG = {
 
   // Tema de la página: "navidad" (actual), "blackfriday" (Black Week), "elegante", "" (diseño anterior) o "halloween". Para probar uno sin cambiarlo, agreguen ?tema=elegante o ?tema=clasico a la dirección.
   tema: "navidad",
+  // Sección "El mejor regalo": muestra los relojes con Entrega inmediata = Sí (en público dice "seleccionados"). false para quitarla.
+  regalo: true,
 
   // Black Friday: % adicional para los relojes con "Entrega inmediata" = Sí (se suma al de la columna Descuento).
   // En la página aparece como oferta Black Friday. Pónganlo en 0 para terminar la promoción.

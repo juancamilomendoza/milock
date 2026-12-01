@@ -254,7 +254,12 @@
     estadoEl.querySelectorAll("[data-e]").forEach((c) => c.setAttribute("aria-pressed", c.dataset.e === estado));
     render();
   });
-  let onlyTop = false, onlyPre = false, onlyBf = false;
+  let onlyTop = false, onlyPre = false, onlyBf = false, onlyGift = false;
+  // Sección "El mejor regalo" (config.js: regalo: true): relojes con Entrega inmediata, sin decir "inmediata" en público.
+  const GIFT_ON = !!CFG.regalo;
+  const isGift = (p) => GIFT_ON && p.immediate && !p.soldOut && !p.presale;
+  const giftChip = document.getElementById("gift-chip");
+  giftChip.addEventListener("click", () => { onlyGift = !onlyGift; giftChip.setAttribute("aria-pressed", onlyGift); render(); });
   const bfChip = document.getElementById("bf-chip");
   bfChip.addEventListener("click", () => { onlyBf = !onlyBf; bfChip.setAttribute("aria-pressed", onlyBf); render(); });
   const preChip = document.getElementById("pre-chip");
@@ -621,7 +626,7 @@
     if (keepPage !== true) page = 1;
     updateCount();
     const term = q.value.trim().toLowerCase();
-    let list = PRODUCTS.filter((p) => (!onlyTop || p.top) && (!onlyPre || p.presale) && (!onlyBf || p.bf) && (estado === "Todos" || p.condition === estado) && matchGender(p) && matchMovement(p) && matchMaterial(p) && (active === "Todas" || p.brand === active) &&
+    let list = PRODUCTS.filter((p) => (!onlyTop || p.top) && (!onlyPre || p.presale) && (!onlyBf || p.bf) && (!onlyGift || isGift(p)) && (estado === "Todos" || p.condition === estado) && matchGender(p) && matchMovement(p) && matchMaterial(p) && (active === "Todas" || p.brand === active) &&
       (!term || [p.brand, p.model, p.ref, p.material, p.caseMaterial, p.color, p.movement].join(" ").toLowerCase().includes(term)));
     const dir = sortEl.value === "asc" ? 1 : sortEl.value === "desc" ? -1 : 0;
     // "Consultar" (sin precio) siempre al final.
@@ -1005,6 +1010,8 @@
     topChip.hidden = !PRODUCTS.some((p) => p.top);
     preChip.hidden = !PRODUCTS.some((p) => p.presale);
     bfChip.hidden = !PRODUCTS.some((p) => p.bf);
+    giftChip.hidden = !PRODUCTS.some(isGift);
+    giftSection();
     bfBar();
     estadoEl.hidden = !(PRODUCTS.some((p) => p.condition === "usado") && PRODUCTS.some((p) => p.condition === "nuevo"));
     if (/[?&]revisar\b/.test(location.search)) showCheck();
@@ -1017,6 +1024,35 @@
   }
   // Carrusel "En la muñeca": fotos de modelos (config.js -> modelos). Se desliza con el dedo o con las flechas,
   // avanza solo cada 5 s mientras nadie lo toca, y al tocar una foto se abre en grande.
+  function giftSection() {
+    const sec = $("regalo"), track = $("gift-track");
+    if (SELLER || PARA_TI) return;
+    // Primero los destacados, luego el orden de la hoja.
+    const list = PRODUCTS.filter(isGift).map((p, i) => [p, i]).sort((a, b) => b[0].featured - a[0].featured || a[1] - b[1]).map((x) => x[0]);
+    sec.hidden = !list.length;
+    if (!list.length) return;
+    const shown = list.slice(0, 12);
+    track.innerHTML = shown.map((p, i) => `<button type="button" class="gift-item" data-g="${i}">
+      <span class="gift-img">${offBadge(p)}${p.photo ? `<img data-trim src="${esc(p.photo)}" alt="${esc(p.brand + " " + p.model)}" loading="lazy">` : watchSVG(p)}</span>
+      <span class="gift-brand">${esc(p.brand)}</span><span class="gift-model">${esc(p.model)}</span>
+      <span class="gift-price">${priceHTML(p)}</span></button>`).join("");
+    centerImages(track);
+    track.onclick = (e) => { const b = e.target.closest("[data-g]"); if (b) openDetail(shown[+b.dataset.g]); };
+    const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 16 : 260);
+    const go = (dir) => {
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      track.scrollTo({ left: dir > 0 && end ? 0 : track.scrollLeft + dir * step(), behavior: "smooth" });
+    };
+    $("gift-prev").onclick = () => go(-1);
+    $("gift-next").onclick = () => go(1);
+    const many = track.scrollWidth > track.clientWidth + 4;
+    $("gift-prev").hidden = $("gift-next").hidden = !many;
+    $("gift-all").onclick = () => {
+      gaEvent("ver_regalos", { cantidad: list.length });
+      if (!onlyGift) giftChip.click();
+      $("catalogo").scrollIntoView({ behavior: "smooth" });
+    };
+  }
   (function lookbook() {
     // Orden aleatorio en cada visita.
     const pics = (CFG.modelos || []).filter(Boolean);

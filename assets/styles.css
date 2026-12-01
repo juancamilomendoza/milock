@@ -653,3 +653,36 @@ html:root.tema-navidad{--navy:#7A1520; --gold:#D4AF37; --gold-deep:#A8862A; --on
 @media (max-width:720px){.tema-navidad .hero .mark{display:block;order:-1}.tema-navidad .hero .mark img{width:170px;margin:0 auto 4px}}
 @media (prefers-reduced-motion:reduce){.tema-navidad .hero::before{animation:none}}
 @media (max-width:720px){.tema-navidad .promo-bar::before{display:none}}
+
+/* Sección "El mejor regalo" */
+.gift{background:var(--surface);border-top:1px solid var(--line)}
+.gift .eyebrow{color:var(--gold-deep)}
+.gift h2 em{font-style:italic;color:var(--gold-deep)}
+.gift-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gift-track::-webkit-scrollbar{display:none}
+.gift-item{flex:0 0 calc((100% - 64px)/5);scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid var(--line);border-radius:var(--r,10px);background:var(--bg);padding:12px 12px 14px;cursor:pointer;text-align:left;color:var(--fg);font:inherit}
+.gift-item:hover{border-color:var(--gold)}
+.gift-img{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;background:var(--dial-bg);border-radius:calc(var(--r,10px) - 4px);overflow:hidden;margin-bottom:8px}
+.gift-img img,.gift-img svg{max-width:88%;max-height:88%;object-fit:contain}
+.gift-img .off{position:absolute;top:8px;left:8px}
+.gift-brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.gift-model{font-family:var(--f-display);font-size:20px;line-height:1.2}
+.gift-price{font-weight:600;font-size:15px}
+.gift-price s,.gift-price del{font-weight:400;color:var(--muted);margin-left:6px;font-size:13px}
+.gift-foot{display:flex;justify-content:center;margin-top:24px}
+@media (max-width:1000px){.gift-item{flex-basis:calc((100% - 32px)/3)}}
+@media (max-width:720px){.gift-item{flex-basis:46%}}
+.tema-navidad .gift{background:#7A1520;border-top:0;color:#fff;position:relative;overflow:hidden}
+.tema-navidad .gift .eyebrow{color:#D4AF37}
+.tema-navidad .gift h2{color:#fff}
+.tema-navidad .gift h2 em{color:#D4AF37}
+.tema-navidad .gift .sec-head p{color:#F3D9DB}
+.tema-navidad .gift .look-btn{border-color:rgba(255,255,255,.35);color:#fff}
+.tema-navidad .gift .look-btn:hover{border-color:#D4AF37;color:#D4AF37}
+.tema-navidad .gift-item{background:#FBF8F3;border-color:transparent;color:#14242C}
+.tema-navidad .gift-item:hover{box-shadow:0 0 0 2px #D4AF37}
+.tema-navidad .gift-brand,.tema-navidad .gift-price s{color:#6E6259}
+.tema-navidad .gift-img{background:#F1ECE4}
+.gift-img .off{width:max-content;height:auto}
+.gift .btn-gold,.tema-elegante .gift .btn-gold{background:#D4AF37;color:#3A0A0F;border-color:#D4AF37}
+.gift .btn-gold:hover,.tema-elegante .gift .btn-gold:hover{background:#F2EEE6;color:#3A0A0F}

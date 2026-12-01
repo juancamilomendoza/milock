@@ -728,7 +728,15 @@
   try { if (CODES_ON) savedCode = (JSON.parse(localStorage.getItem(PROMO_KEY)) || {}).code || ""; else localStorage.removeItem(PROMO_KEY); } catch (e) {}
   // Se pide una sola vez (lo usan el carrito y la barra de promoción).
   function loadCodes() { return CODES || (CODES = fetchCodes().catch((e) => { CODES = null; throw e; })); }
+  // Códigos de config.js (por ejemplo NAVIDAD) + los de la pestaña CODIGOS de la hoja.
+  const CFG_CODES = (CFG.codigos || []).map((c) => ({ code: String(c.codigo || "").trim().toUpperCase(), pct: Math.round(+c.descuento || 0), on: true }))
+    .filter((c) => c.code && c.pct > 0 && c.pct < 100);
   async function fetchCodes() {
+    let sheet = [];
+    try { sheet = await fetchSheetCodes(); } catch (e) { console.warn("No se pudieron leer los códigos de la hoja", e); }
+    return CFG_CODES.concat(sheet.filter((c) => !CFG_CODES.some((k) => k.code === c.code)));
+  }
+  async function fetchSheetCodes() {
     const id = (CFG.sheetCsvUrl.match(/spreadsheets\/d\/([\w-]{20,})/) || [])[1];
     if (!id) return [];
     const tab = CFG.codigosPestana || "CODIGOS";

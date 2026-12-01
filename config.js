@@ -11,7 +11,9 @@ window.MILOCK_CONFIG = {
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/167npYkxVo2A7PC_ltUqOahxWlN7HLDQMj1K5uSyvEXk/gviz/tq?tqx=out:csv&headers=1",
 
   // Códigos de descuento: false = apagados (sin barra arriba ni campo en el carrito). Pónganlo en true para volver a usarlos.
-  codigosDescuento: false,
+  codigosDescuento: true,
+  // Códigos que funcionan aunque no estén en la pestaña CODIGOS de la hoja (el primero se anuncia en la barra de arriba).
+  codigos: [{ codigo: "NAVIDAD", descuento: 10 }],
   // Nombre de la pestaña de la misma hoja donde están los códigos de descuento (columnas: Código, Descuento, Activo).
   codigosPestana: "CODIGOS",
 
@@ -42,10 +44,10 @@ window.MILOCK_CONFIG = {
     "top",
   ],
 
-  // Tema de la página: "blackfriday" (actual, promoción Black Week), "elegante", "" (diseño anterior) o "halloween". Para probar uno sin cambiarlo, agreguen ?tema=elegante o ?tema=clasico a la dirección.
-  tema: "blackfriday",
+  // Tema de la página: "navidad" (actual), "blackfriday" (Black Week), "elegante", "" (diseño anterior) o "halloween". Para probar uno sin cambiarlo, agreguen ?tema=elegante o ?tema=clasico a la dirección.
+  tema: "navidad",
 
   // Black Friday: % adicional para los relojes con "Entrega inmediata" = Sí (se suma al de la columna Descuento).
   // En la página aparece como oferta Black Friday. Pónganlo en 0 para terminar la promoción.
-  blackFriday: 10,
+  blackFriday: 0,
 };

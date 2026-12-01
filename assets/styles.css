@@ -648,5 +648,8 @@ html:root.tema-navidad{--navy:#7A1520; --gold:#D4AF37; --gold-deep:#A8862A; --on
 .tema-navidad .off{background:#7A1520;color:#F2EEE6}
 .tema-navidad .feat .off{background:#D4AF37;color:#3A0A0F}
 .tema-navidad .card:hover{border-color:#7A1520}
+.tema-navidad .brand img{height:46px}
+.tema-navidad .hero .mark img{width:min(400px,100%)}
+@media (max-width:720px){.tema-navidad .hero .mark{display:block;order:-1}.tema-navidad .hero .mark img{width:170px;margin:0 auto 4px}}
 @media (prefers-reduced-motion:reduce){.tema-navidad .hero::before{animation:none}}
 @media (max-width:720px){.tema-navidad .promo-bar::before{display:none}}
